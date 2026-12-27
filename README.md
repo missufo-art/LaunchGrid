@@ -100,4 +100,4 @@ Tools/makeicon.swift    图标生成器（CoreGraphics）
 
 ## 许可
 
-暂未添加许可协议。如需开源授权，请在仓库中补充 `LICENSE` 文件。
+[MIT](LICENSE) © 2026 missufo-art
