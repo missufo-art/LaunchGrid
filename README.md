@@ -6,7 +6,31 @@
   <img src="Assets/icon.png" width="180" alt="LaunchGrid 图标">
 </p>
 
-原生 SwiftUI 实现（不是 Electron 套壳），打包后约 1.7 MB，菜单栏常驻、无 Dock 图标。
+<p align="center">
+  <a href="https://github.com/missufo-art/LaunchGrid/releases/latest"><img src="https://img.shields.io/github/v/release/missufo-art/LaunchGrid?label=release" alt="最新版本"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift" alt="Swift">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/missufo-art/LaunchGrid" alt="MIT"></a>
+</p>
+
+原生 SwiftUI 实现（不是 Electron 套壳），打包后约 1.6 MB，菜单栏常驻、默认无 Dock 图标。
+
+## 下载安装
+
+直接下载打包好的应用：
+
+**[⬇ LaunchGrid 1.0.0（macOS 14+）](https://github.com/missufo-art/LaunchGrid/releases/latest)**
+
+1. 解压 zip，把 `LaunchGrid.app` 拖进「应用程序」
+2. **首次打开需要绕过 Gatekeeper**（本应用是 ad-hoc 签名，未做公证）：
+   ```bash
+   xattr -cr /Applications/LaunchGrid.app
+   open /Applications/LaunchGrid.app
+   ```
+   或者在访达里**右键 → 打开**，之后双击就能正常启动。
+3. 按 `⌥Space` 唤出启动台；菜单栏右上角会出现九宫格图标
+
+> 想自己编译？见下方[从源码构建](#从源码构建)。
 
 ## 功能
 
@@ -30,22 +54,21 @@
 ## 系统要求
 
 - macOS 14 及以上（在 macOS 27.3 + Swift 6.4 上开发验证）
-- 构建需要 Xcode 命令行工具
+- 从源码构建需要 Xcode 命令行工具
 
-## 构建
+## 从源码构建
 
 ```bash
+git clone https://github.com/missufo-art/LaunchGrid.git
+cd LaunchGrid
 ./build.sh
-```
-
-脚本会依次：编译 release → 生成图标（`Tools/makeicon.swift`）→ 组装 `build/LaunchGrid.app` → ad-hoc 签名。
-
-```bash
 cp -R build/LaunchGrid.app /Applications/
 open /Applications/LaunchGrid.app
 ```
 
-> `build.sh` 里的 `swift build` 带 `--disable-sandbox`。这是因为在受限 shell 里 SwiftPM 清单编译会被沙箱拦住；如果你在普通终端里构建，可以去掉这个参数。
+`build.sh` 会依次：编译 release → 生成图标（`Tools/makeicon.swift`）→ 组装 `build/LaunchGrid.app` → ad-hoc 签名。
+
+> 脚本里的 `swift build` 带 `--disable-sandbox`。这是因为在受限 shell 里 SwiftPM 清单编译会被沙箱拦住；如果你在普通终端里构建，可以去掉这个参数。
 
 ## 使用
 
@@ -96,7 +119,7 @@ Tools/makeicon.swift    图标生成器（CoreGraphics）
 - 没有竖向滚动模式、多选批量操作
 - 无法导入 macOS 原生启动台的布局（需读取系统私有数据库）
 - 界面语言只有简中和英文
-- 本地构建产物为 ad-hoc 签名；若从 GitHub 下载 zip 直接运行，Gatekeeper 会拦截，请自行编译或移除隔离属性
+- 发布包为 **ad-hoc 签名**（未做 Apple 公证与开发者签名），首次运行需按上文方式移除隔离属性或右键打开
 
 ## 许可
 
